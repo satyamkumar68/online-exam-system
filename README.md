@@ -23,7 +23,8 @@ Create an exam, assign questions and review results in a browser. A Spring Boot 
 flowchart LR
   UI[HTML and JavaScript · 7001] --> API[Spring Boot · 8081]
   API --> DB[(MySQL)]
-  P[Flask · 7003] --> API
+  UI -->|Camera frames| P[Flask · 7003]
+  P --> API
 ```
 
 ## Run locally
@@ -49,3 +50,7 @@ Use Java 17, Maven, Python and a disposable local MySQL instance.
 Wait for Spring Boot to finish starting, then open [the portal](http://127.0.0.1:7001), choose Login and select Sign up. Use a fictional test account. Confirm that you can sign in again before testing the exam flow.
 
 The [browser client](frontend/js) uses `127.0.0.1:8081/api`. If the page opens but sign-in fails, check the database connection and [IPv4 configuration](WHY_127.0.0.1.md). Test camera features only with consent. Automated flags need human review.
+
+## Build checks
+
+[GitHub Actions](https://github.com/satyamkumar68/online-exam-system/actions/workflows/build.yml) runs `mvn -B -ntp -f backend/pom.xml verify` with Java 17 and compiles the Python service to check syntax. These checks do not start MySQL, use a camera or run a student session.

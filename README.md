@@ -1,22 +1,21 @@
-# Online Examination System (Rewritten)
+# Online Examination System
 
-## Overview
-This project has been completely rewritten to ensure stability and correct configuration.
+A browser-based exam platform with a Java backend and a separate Python service for proctoring.
 
-## Architecture
-- **Backend**: Spring Boot 3 (Port 8081) - IPv4 `127.0.0.1`
-- **Frontend**: HTML5 + JavaScript (Port 7001) - Connects to `127.0.0.1:8081`
-- **Proctoring**: Python Flask (Port 7003) - Connects to `127.0.0.1:8081`
+## Run locally on Windows
 
-## How to Run
-1.  Run `start_all.bat`.
-2.  Wait for the Backend to start (look for "Started OnlineExamSystemApplication").
-3.  Open browser to `http://127.0.0.1:7001`.
+1. Run `start_all.bat` from the project root.
+2. Wait for `Started OnlineExamSystemApplication` in the backend log.
+3. Open [the exam portal](http://127.0.0.1:7001), create an account and sign in.
 
-## Credentials
--   **Sign Up**: Create a new account on the login page.
--   **Login**: Use the credentials you just created.
+## How the services connect
 
-## Notes
--   The old project code is archived in `_archive_20260214`.
--   All internal communication uses `127.0.0.1` to avoid localhost IPv6 issues.
+```mermaid
+flowchart LR
+  UI["Exam portal · HTML and JavaScript · 7001"] --> API["Spring Boot 3 · 8081"]
+  Proctor["Proctoring · Flask · 7003"] --> API
+```
+
+Both clients use `127.0.0.1:8081` to reach the backend. If the portal opens but sign-in fails, check that Spring Boot has finished starting and that the client uses the IPv4 address above.
+
+The previous implementation is in `_archive_20260214`.
